@@ -83,7 +83,7 @@ async function diagnoseNetwork(): Promise<string> {
 
 export const ALLOWED_EMAIL_DOMAIN = "fluidogroup.com";
 /** Individually invited guests outside the company domain (exact addresses). */
-export const ALLOWED_GUEST_EMAILS = ["tcross@banyansoftware.com", "julian.l.oppelt@gmail.com", "isabel.gordalla@hotmail.de"];
+export const ALLOWED_GUEST_EMAILS = ["tcross@banyansoftware.com", "julian.l.oppelt@gmail.com", "isabel.gordalla@hotmail.de", "kgreve@banyansoftware.com"];
 export const isAllowedWorkEmail = (email: string) => {
   const e = email.trim().toLowerCase();
   return e.endsWith("@" + ALLOWED_EMAIL_DOMAIN) || ALLOWED_GUEST_EMAILS.includes(e);
