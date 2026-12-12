@@ -16,6 +16,7 @@ export const MODULES: Module[] = [
   { id: "leadership", title: "Leadership", icon: "compass", color: "var(--candy-lilac)", desc: "Leadership in small steps." },
   { id: "performance", title: "Performance", icon: "target", color: "var(--candy-teal)", desc: "Healthy performance, without constant pressure." },
   { id: "conflict", title: "Conflict & Repair", icon: "bridge", color: "var(--candy-pink)", desc: "Resolve tension early and fairly." },
+  { id: "transitions", title: "Transitions", icon: "repeat", color: "var(--candy-green)", desc: "When the company around you changes." },
 ];
 // Psychological Safety was a one-game module; its game (Fail Forward) now lives
 // under Bonding (trust/safety are neighbours), so it's no longer its own card.

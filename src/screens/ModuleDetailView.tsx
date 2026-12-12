@@ -49,6 +49,20 @@ export default function ModuleDetailView() {
           })}
         </div>
 
+        {/* The frameworks a game actually draws on. Shown on the card, not just
+            inside the game, so "play" reads as training rather than a toy. */}
+        {g.concepts && g.concepts.length > 0 && (
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, marginTop: 10 }}>
+            <span style={{ fontFamily: "var(--font-body)", fontSize: 11.5, fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", color: "var(--text-muted)" }}>Based on</span>
+            {g.concepts.slice(0, 3).map((c) => (
+              <span key={c} style={{ padding: "3px 9px", borderRadius: 999, fontFamily: "var(--font-body)", fontSize: 12, fontWeight: 500, color: "var(--text-secondary)", background: "transparent", border: "1px solid var(--border-strong)" }}>{c}</span>
+            ))}
+            {g.concepts.length > 3 && (
+              <span style={{ fontFamily: "var(--font-body)", fontSize: 12, fontWeight: 500, color: "var(--text-muted)" }}>+{g.concepts.length - 3} more</span>
+            )}
+          </div>
+        )}
+
         <button onClick={() => navigate(g.route ?? `/app/game/${g.key}`)} style={{ marginTop: 16, width: "100%", height: 44, borderRadius: 999, border: "none", background: "var(--ink-fill)", color: "var(--text-on-ink)", fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 14.5, cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
           <Icon name="play" size={16} /> Play
         </button>

@@ -470,6 +470,186 @@ GAMES.repairkit = {
   rounds: [],
 };
 
+/* ── Transitions: the human side of changing ownership ──────────────────────
+   Specific to a buy-and-hold / acquisition environment: arriving as a new
+   owner, holding a confidence during a live process, and working with a
+   founder after the sale. Deliberately out of scope: anything touching
+   redundancies or restructuring process, which is legal territory, not a game. */
+
+GAMES.dayone = {
+  key: "dayone", category: "transitions", emoji: "🚪", title: "Day One", skill: "Arriving as the new owner",
+  scoreNoun: "trust-building moves", proLabel: "Safe pair of hands!",
+  intro: "The deal closed on Friday. On Monday you meet a team of fourteen people whose company you now own, and who did not choose you. What you say in the first hour sets the tone for the first year. Choose the move that builds trust instead of buying short-term calm.",
+  closing: "The pattern across all five: say only what you can keep, name the question nobody dares ask, and understand why something works before you improve it. Trust in week one is built almost entirely out of honesty about what you do not know yet.",
+  howItWorks: ["Read a real post-acquisition moment", "Choose what you actually say", "See the consequence and the principle behind it"],
+  concepts: ["Promise only what you can keep", "Chesterton's fence", "Naming the unasked question", "Earned vs. formal authority"],
+  estMinutes: 6,
+  metaTags: ["Private & solo"],
+  rounds: [
+    { dim: "The first sentence", msg: "You are standing in front of the acquired team for the first time. Fourteen faces, almost no eye contact. You have one opening sentence.", options: [
+      { t: "“First of all: nothing is going to change.”", ok: false, fb: "The kindest sentence in the room and the most expensive. You cannot keep it, and the first promise you break is the one they will quote back to you for years." },
+      { t: "“Let's be honest, quite a lot is going to change.”", ok: false, fb: "Honest, but you just confirmed their worst fear and gave them nothing to hold. Candour without specifics is just anxiety with better manners." },
+      { t: "“Here is what I know will stay the same, here is what I genuinely don't know yet, and here is when you'll hear from me.”", ok: true, fb: "This is the one. You traded comfort you cannot deliver for certainty you can. People can carry uncertainty surprisingly well, as long as it comes with a date." },
+    ], learn: {
+      title: "Certainty you can keep beats comfort you can't",
+      text: "Every new owner is tempted by “nothing will change”, because it visibly relaxes the room. It is also the single most damaging thing you can say, because something always changes, and on that day you stop being the person who meant well and become the person who lied. The durable alternative has three parts: what is fixed, what is genuinely open, and when the open part gets answered. The third part is the one people remember. A date turns an unanswered question into a scheduled one.",
+      steal: "Here's what I know today, here's what I don't know yet, and here's when I'll come back to you on it.",
+    } },
+    { dim: "The silence", msg: "You finish and ask if there are questions. Nobody says anything. The silence runs long enough to get uncomfortable.", options: [
+      { t: "I take it as a good sign and move on, they seem on board.", ok: false, fb: "Almost never true. Silence in this particular room is risk assessment, not agreement. Nobody wants to be the first person to look worried in front of the new owner." },
+      { t: "I fill the gap with more detail about the group and the strategy.", ok: false, fb: "Understandable, but now it is a monologue. The more you talk, the more the silence becomes permanent, and you have taught them that this is a broadcast." },
+      { t: "I name it: “I'd guess some of you are wondering what this means for your own work. I'd much rather you asked me than guessed.”", ok: true, fb: "Exactly. You asked the question for them, so nobody has to volunteer as the worried one. Follow it with a private channel, because the real questions arrive one-to-one." },
+    ], learn: {
+      title: "Silence in that room is not agreement, it's risk assessment",
+      text: "People do not ask the question that matters most in front of their colleagues and a stranger who now owns the company. The cost of asking feels enormous and the cost of waiting feels like zero, so everybody waits, and you walk out thinking it went well. The fix is to say the unasked question out loud yourself. It costs you nothing, it signals that the topic is allowed, and it moves the conversation from the corridor into the room. Then open a one-to-one route, because that is where the honest version will actually arrive.",
+      steal: "Let me say the question out loud, so nobody has to be the one who asks it.",
+    } },
+    { dim: "The obvious improvement", msg: "By day three you have spotted a process that is clearly inefficient. You could fix it this week and show some early momentum.", options: [
+      { t: "Change it now. Early wins build credibility.", ok: false, fb: "Early wins build credibility when they are wins. Changing something you do not understand yet, in a company you have owned for three days, mostly builds a reputation for not asking." },
+      { t: "Say nothing for the first year and only observe.", ok: false, fb: "Too far the other way. You were not brought in to be a tourist, and a year of visible passivity reads as either indifference or weakness." },
+      { t: "Ask why it is like that before touching it: “Tell me the story of how this came to work this way.”", ok: true, fb: "Right. Strange processes in an acquired company are usually scar tissue from a real incident, and the customer behind it is often still a customer." },
+    ], learn: {
+      title: "Chesterton's fence, the acquirer's edition",
+      text: "The old rule says: do not remove a fence from a field until you know why someone put it there. In a company built over fifteen years by people who are still sitting in the room, almost every odd process is a fence. It exists because a customer once churned, an audit once failed, or a founder once got burned. Some of those reasons expired years ago and the process should go. You cannot tell which is which from the outside, and asking takes ten minutes. The question also does something else for you: it tells the team that their history counts as knowledge rather than baggage.",
+      steal: "Before I suggest changing this, walk me through why it works this way. What happened that made it necessary?",
+    } },
+    { dim: "The loaded pronoun", msg: "In a planning call you say “the way we do this at group level is…”. The energy in the room drops noticeably and you are not sure why.", options: [
+      { t: "Carry on. They will get used to the new standard soon enough.", ok: false, fb: "They will get used to something, but it is likely to be keeping their real opinions away from you. The drop in the room was information and you just discarded it." },
+      { t: "Stop referring to the group or its practices at all.", ok: false, fb: "Overcorrection. You bring genuinely useful experience from elsewhere and hiding it helps nobody. The problem was the framing, not the content." },
+      { t: "Reframe it as an offer: “That's how it's worked elsewhere. I don't know yet whether it fits here. What would break if we tried it?”", ok: true, fb: "Good. Same information, completely different contract. You turned a standard being announced into an option being tested, and you asked the people who know where the bodies are buried." },
+    ], learn: {
+      title: "“We” is a loaded word in week one",
+      text: "Every “we do it this way” from a new owner is heard as “you will do it this way, soon”, no matter how collegially you meant it. Early on you have not yet earned the right to use the first person plural about this company, and claiming it is the fastest way to be politely managed rather than told the truth. Offer practices as experiments with a visible exit, and ask what would break. That last question is the valuable one: the people in front of you know the dependencies you cannot see, and framing it this way gives them a safe, expert-shaped way to tell you no.",
+      steal: "This is how it's worked elsewhere. I don't know yet whether it fits here. What would break if we tried it?",
+    } },
+    { dim: "The test question", msg: "A senior engineer asks, with a definite edge: “So how long until you sell us on to someone else?”", options: [
+      { t: "Deflect it: “That's well above my pay grade.”", ok: false, fb: "Technically true, functionally a shrug. He asked the question he actually cares about and you told him it is not your department. That answer will be repeated at lunch." },
+      { t: "Reassure him: “Never. You have my word.”", ok: false, fb: "Tempting, but you are promising something you do not individually control. A promise like this feels great on the day and becomes a grievance the moment anything changes." },
+      { t: "Answer it straight, including the limit: here is how the model actually works, here is what I can commit to, and here is the part I honestly cannot promise.", ok: true, fb: "This is what buys trust. The person asking is not expecting a guarantee, they are testing whether you will give them a straight answer when it would be easier not to." },
+    ], learn: {
+      title: "The hostile question is the one that most wants an answer",
+      text: "Edge in a question like this is usually fear wearing a coat. The engineer has a mortgage, a team and fifteen years of context, and he has just been told that none of it is in his hands any more. What he is actually testing is whether you are someone who answers hard questions or someone who manages them. Answering straight, and explicitly marking the part you cannot promise, is more convincing than any reassurance, because the visible limit is what makes the rest of your answer credible. People trust a qualified yes far more than an unqualified one.",
+      steal: "Fair question, and you deserve a straight answer. Here's the honest version, including the part I can't promise.",
+    } },
+  ],
+};
+
+GAMES.quietperiod = {
+  key: "quietperiod", category: "transitions", emoji: "🔒", title: "The Quiet Period", skill: "Confidentiality without stonewalling",
+  scoreNoun: "clean calls", proLabel: "Discreet and still human!",
+  intro: "Sooner or later you will know something you are not allowed to share, while the people around you are asking directly. Most people solve this badly in one of two ways: they lie, or they go cold. There is a third option, and it is learnable.",
+  closing: "The whole skill in one line: protect the information, never the relationship at its expense. Name the boundary instead of denying it exists, give people a rhythm rather than hints, and do the repair the day it becomes public.",
+  howItWorks: ["Read a moment where you can't say what you know", "Choose how you hold the line", "See what it costs, and the principle behind it"],
+  concepts: ["Name the boundary, don't deny it", "Cadence over hints", "Silence reads as data", "Repair after the reveal"],
+  estMinutes: 6,
+  metaTags: ["Private & solo"],
+  rounds: [
+    { dim: "The direct question", msg: "A colleague you genuinely like leans in: “Is something going on with that company? You've been in a lot of closed calls lately.”", options: [
+      { t: "“No, nothing. Just the usual.”", ok: false, fb: "The easy exit and the expensive one. When this becomes public, and it will, every other true thing you have ever told them gets quietly re-audited." },
+      { t: "“I can't say anything.” Then change the subject briskly.", ok: false, fb: "You kept the secret and spent the relationship. The words were fine, the coldness around them told them they are in the out-group." },
+      { t: "“There are things I can't talk about right now. That's not about trusting you, and when I can say more you'll hear it from me.”", ok: true, fb: "The third door. You confirmed nothing, you lied about nothing, and you explicitly told them the wall is structural rather than personal." },
+    ], learn: {
+      title: "Three doors, and only one keeps both the secret and the person",
+      text: "You can lie, you can stonewall, or you can name the boundary. Lying works until the announcement, at which point it retroactively damages everything else you have said. Stonewalling keeps you technically clean while telling the other person they have been moved into a category. Naming the boundary is the only version that survives the reveal, because it is true on the day you say it and still true afterwards. The crucial addition is the second half: say that the silence is not about them, and that they will hear it from you. That sentence is what stops a professional boundary being read as a personal one.",
+      steal: "There's something I can't discuss right now. That's not about you, and you'll hear it from me the moment I can say more.",
+    } },
+    { dim: "Three weeks of nothing", msg: "You have been visibly unavailable for three weeks. Your team has noticed and has started filling the gap with theories of their own.", options: [
+      { t: "Ignore it. Rumours burn themselves out.", ok: false, fb: "They do not. In an information vacuum people do not stop reasoning, they just reason from worse inputs, and the version they settle on is almost always darker than the truth." },
+      { t: "Drop a small hint, just enough to calm everyone down.", ok: false, fb: "The most dangerous option on the list. A hint is a leak you no longer control, and it teaches the team to read you, so from now on your tone of voice is a data source." },
+      { t: "Give them a rhythm: “I can't tell you what. I can tell you I'll update you every Friday, and if there's nothing new I'll say that too.”", ok: true, fb: "Right. You cannot give them content, so you give them structure. A reliable “nothing new yet” removes most of the anxiety without leaking a single fact." },
+    ], learn: {
+      title: "People don't need information, they need a rhythm",
+      text: "Most of the distress during a confidential process is not caused by the missing facts, it is caused by not knowing when the facts arrive. A predictable empty update is genuinely calming, because it converts an open-ended threat into a scheduled checkpoint, and it costs you nothing in confidentiality. Hints feel like the compassionate middle path and are the worst of all worlds: they are uncontrolled disclosure, they are unfair to whoever was not in the room, and they train your team to analyse your behaviour instead of asking you questions. Choose the boring cadence over the kind hint, every time.",
+      steal: "I can't tell you what. I can tell you I'll update you every Friday, even when the update is “nothing new yet”.",
+    } },
+    { dim: "The accidental copy", msg: "An email lands in your inbox that you were clearly never meant to see. You have already read enough of it to understand what it is.", options: [
+      { t: "Say nothing and quietly factor it into your decisions.", ok: false, fb: "Now you are carrying it, and anything you do with it is traceable back to information you should not have had. Convenient today, indefensible later." },
+      { t: "Delete it and act as though it never arrived.", ok: false, fb: "Understandable instinct, but the circle is still wrong and nobody knows. If it reached you by mistake it has probably reached someone else, and only you can start that clock." },
+      { t: "Tell the sender immediately so the distribution can be corrected.", ok: true, fb: "Boring, fast and completely protective. You have handed the problem back to the person who owns it, while it is still small." },
+    ], learn: {
+      title: "A leak you sit on quietly becomes yours",
+      text: "The clock starts when information reaches you, not when you repeat it. Every day you hold something you were not meant to have, the harder it becomes to explain why you held it, and the more your own subsequent decisions look contaminated. Flagging it within the hour is unglamorous and almost always free: the sender is grateful, the circle gets fixed, and you are permanently out of the frame. The instinct to avoid the awkward message is the expensive instinct here.",
+      steal: "I think this reached me by mistake. Flagging it straight away so you can correct the circle.",
+    } },
+    { dim: "The group chat", msg: "People in a team channel start openly speculating, and they happen to be close to the truth. You know. Saying nothing now will itself look like confirmation.", options: [
+      { t: "Join in lightly so you don't stand out.", ok: false, fb: "You are now participating in speculation about something you actually know. Even a joke from you carries weight it should not have, and it is read as a signal." },
+      { t: "Leave the channel.", ok: false, fb: "A visible exit is one of the loudest signals available to you. You have not avoided the question, you have answered it with your feet." },
+      { t: "Say exactly what you would say if you knew nothing: “I'm not going to speculate on this either way.”", ok: true, fb: "The only stable position. One sentence, applied identically whether you know everything or nothing, so your behaviour stops being a readable source." },
+    ], learn: {
+      title: "Your silence is data too",
+      text: "During a live process people read far more than your words. They read your calendar, your pauses, which channels you have gone quiet in and which meetings you suddenly cannot discuss. If your behaviour changes only when you actually know something, your behaviour becomes the leak. The defence is to pick one line and use it uniformly, including on the many occasions when you know nothing at all. Said often enough, it stops carrying any signal, and that absence of signal is exactly the protection you want. Decide the sentence once, in advance, so you are not composing it under pressure.",
+      steal: "I don't speculate on this kind of thing either way, so please read my silence as policy rather than as a hint.",
+    } },
+    { dim: "The day after", msg: "It is announced. A colleague finds you within the hour: “You knew the whole time, didn't you?”", options: [
+      { t: "“No, I found out at the same time as everyone else.”", ok: false, fb: "A second lie, and this one is provable. You have taken a moment that was recoverable and made it permanent." },
+      { t: "Laugh and wave it off.", ok: false, fb: "Reads as smugness to someone who feels they were on the outside. The question was not really about information, it was about whether the relationship is intact." },
+      { t: "“I did, and I couldn't tell you. I know that's uncomfortable. Ask me anything you want about it now.”", ok: true, fb: "Exactly right. You own it plainly, you acknowledge the discomfort without apologising for the duty, and you make yourself fully available now that you can be." },
+    ], learn: {
+      title: "The repair happens after, not during",
+      text: "You cannot protect the relationship while the secret is live. That is the actual cost of being inside the circle, and no clever phrasing removes it. What you can do is make the day after count: confirm plainly that you knew, acknowledge that it felt bad from where they stood, and then be genuinely, unusually available for every question. The people who come out of these processes with their relationships intact are not the ones who found a magic sentence during the silence. They are the ones who did a clean, unhurried repair the moment the silence lifted.",
+      steal: "Yes, I knew, and I couldn't tell you. Ask me anything now. I'm not going to dodge a single one.",
+    } },
+  ],
+};
+
+GAMES.founderchair = {
+  key: "founderchair", category: "transitions", emoji: "🪑", title: "The Founder's Chair", skill: "Working with a founder after the sale",
+  scoreNoun: "well-handled moments", proLabel: "Genuinely good handover!",
+  intro: "Someone sold the company they spent nineteen years building. They chose it, they were paid for it, and they are still in the room, now reporting to you. Nearly every integration succeeds or fails on this one relationship. These are the five moments it usually turns on.",
+  closing: "Across all five: when the reaction is bigger than the thing, the thing is not the thing. Borrow their standing rather than fighting it, let a chosen loss still be a loss, treat their memory as the company's only real documentation, and give the final months a job.",
+  howItWorks: ["Read a moment with the founder after the sale", "Choose your response", "See what it costs, and the principle behind it"],
+  concepts: ["Proportionality as a signal", "Earned vs. formal authority", "Ambiguous loss", "Tacit knowledge", "Purposeful exits"],
+  estMinutes: 7,
+  metaTags: ["Private & solo"],
+  rounds: [
+    { dim: "The disproportionate no", msg: "You propose moving the team to a standard reporting tool. A twenty-minute change at most. The founder pushes back for an hour, with unusual heat.", options: [
+      { t: "Treat it as irrational and use the decision right you now have.", ok: false, fb: "You will win the tool and lose something considerably more useful. An hour of heat over a twenty-minute change was telling you something, and you have just filed it as noise." },
+      { t: "Drop the change entirely to keep the peace.", ok: false, fb: "This is not kindness, it is avoidance, and it teaches both of you that volume decides. The next conversation will be louder." },
+      { t: "Assume it is about something larger: “This seems to matter more than the change itself. What does it represent for you?”", ok: true, fb: "The right instinct. Nine times out of ten the answer is not about reporting, it is about what the change signals is coming, and that is a conversation you can actually have." },
+    ], learn: {
+      title: "When the reaction is bigger than the thing, the thing isn't the thing",
+      text: "Disproportion is the most reliable diagnostic you have. A founder who fights hard over something small is rarely attached to the small thing, they are reading it as the first instalment of everything else. Arguing the merits of the tool cannot resolve that, because the merits were never the subject. Ask what it represents, and you move from a dispute you cannot win to a concern you can address. Note that capitulating is equally unhelpful: it leaves the underlying fear untouched and establishes intensity as the currency of decision-making.",
+      steal: "This seems to matter more than the change itself. What does it represent for you?",
+    } },
+    { dim: "Whose room is it", msg: "You hold the decision right. In the room, every pair of eyes still goes to the founder before anyone responds to you.", options: [
+      { t: "Assert the structure so it is clear who decides now.", ok: false, fb: "You can win the title fight and still have a room that does not move. Formal authority was handed to you on day one, but what you are watching here is the other kind, and you cannot requisition it." },
+      { t: "Accept that you will simply never have standing in this company.", ok: false, fb: "Too fatalistic. Authority here is granted over time, and the fastest route runs through the person who already has it rather than around them." },
+      { t: "Use their standing on purpose: decide together in private, let them carry it in public, and agree how that hands over.", ok: true, fb: "Strong. You are borrowing credibility you have not yet earned, with the owner's consent, and converting it into your own over a defined period." },
+    ], learn: {
+      title: "Formal authority arrives on day one, real authority is granted",
+      text: "In an acquired company the founder is the trust infrastructure. Every relationship, every benefit of the doubt and every “it will be fine, he knows what he's doing” runs through them. Treating that as a rival power base is the classic error, because it forces the team to choose and they will not choose you. Treating it as an asset you may borrow, explicitly and temporarily, gets you to independent standing far faster. The part people skip is naming the handover: agree between the two of you how and when the room transfers, so it happens deliberately rather than through a slow, confusing drift.",
+      steal: "In the room I'd rather this came from you. Let's agree the line beforehand, and agree when it starts coming from me.",
+    } },
+    { dim: "The grief nobody expected", msg: "The sale went well. The number was good. Three months in, the founder is visibly flat and you cannot work out why.", options: [
+      { t: "Remind them that they chose this and that it was an excellent outcome.", ok: false, fb: "Both facts are true and the sentence lands as “you have no right to feel this”. You have just made yourself someone they will not mention it to again." },
+      { t: "Steer around it and keep things professional.", ok: false, fb: "Safe and quietly corrosive. The thing stays in the room either way, and avoiding it signals that it is not discussable with you." },
+      { t: "Acknowledge the loss without arguing with it: “You chose this, and it still costs something. Both can be true.”", ok: true, fb: "Right. You are not trying to fix it, which would not work anyway. You are making it sayable, and that is usually what unsticks it." },
+    ], learn: {
+      title: "A chosen loss is still a loss",
+      text: "People can want an outcome, work for years to get it, and grieve it anyway. Nineteen years of identity does not transfer with the shares: yesterday they were the person who decides, who gets called first, whose name is the company's name, and today they are a senior employee with a strong opinion. Pointing out the upside is heard as a rebuttal, and it ends the conversation. You are not required to resolve this and you cannot. You are required not to deny it exists, because a founder who cannot say this out loud to you will express it instead through the small disproportionate fights in round one.",
+      steal: "You chose this and it still costs something. Both of those can be true at the same time.",
+    } },
+    { dim: "“We always did it this way”", msg: "For the third time this week, a proposal is met with “we've always done it this way”.", options: [
+      { t: "Hear it as nostalgia and let it wash past.", ok: false, fb: "You are tuning out the single richest source of information in the building. Most of why this company works is not written down anywhere, and this phrase is the door to it." },
+      { t: "Rule the phrase out of order so the team can look forwards.", ok: false, fb: "Efficient and self-harming. You have closed the archive, and it walks out of the building with them in a few months." },
+      { t: "Mine it, then ask the second question: “If you were starting this again today, which of these would you keep and which would you drop?”", ok: true, fb: "Excellent. The first half gets you the reasoning. The second half gives them a dignified way to let go of the parts even they no longer believe in." },
+    ], learn: {
+      title: "The founder is the only full backup of the company's reasoning",
+      text: "In a company built by one person over many years, a large share of the operating logic is tacit: why this customer gets special handling, why that release always slips, which supplier once nearly destroyed everything. None of it is documented, all of it is load-bearing, and it leaves when they do. “We always did it this way” is not resistance, it is an unindexed archive announcing itself. The second question is the one most acquirers never ask, and it does double duty: you learn which practices even the founder would now change, and they get to retire the rest themselves instead of watching you retire it for them.",
+      steal: "Tell me why it works this way. And if you were starting this again today, which parts would you keep and which would you drop?",
+    } },
+    { dim: "The long goodbye", msg: "The founder leaves in three months. They have started arriving late, skipping the meetings they can, and answering in one line.", options: [
+      { t: "Let them coast. They have earned a quiet exit.", ok: false, fb: "Generous in intent, and it wastes the most valuable quarter of the whole transition. It also tends to feel, from the inside, like being gently written off." },
+      { t: "Bring the departure forward so the team can move on.", ok: false, fb: "Reads as a push, to them and to everyone watching, and it hands you a cold handover of exactly the knowledge you most need." },
+      { t: "Give the final stretch a purpose that is unmistakably theirs: “There are things only you can hand over. Which three matter most to you?”", ok: true, fb: "This is the move. Disengagement at the end is almost never laziness, it is the absence of a role, and a legacy-shaped job is the one thing that reliably restores it." },
+    ], learn: {
+      title: "Give the last months a job, or they become a long goodbye",
+      text: "Somebody who has run the place for years and now has a leaving date usually drifts, not because they stopped caring but because nothing left on their desk is theirs. The repair is to hand them work only they can do: the customer relationships that need a personal introduction, the history that should be written down before it is lost, the successor they most want to see do well. Let them choose which, because the choosing is the part that restores agency. Done properly, a drifting notice period turns into the highest-value quarter of the integration, and the goodbye happens on their terms rather than by attrition.",
+      steal: "There are things only you can hand over before you go. Which three matter most to you?",
+    } },
+  ],
+};
+
 export const GAME_LIST: Game[] = Object.values(GAMES);
 export const gamesFor = (moduleId: string): Game[] => GAME_LIST.filter((g) => g.category === moduleId);
 

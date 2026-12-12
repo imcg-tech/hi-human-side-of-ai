@@ -18,6 +18,7 @@ const MODULE_TOPICS: Record<string, string[]> = {
   performance: ["performance", "goals", "focus", "pressure", "productivity", "burnout"],
   safety: ["psychological safety", "mistakes", "openness", "speaking up", "trust"],
   conflict: ["conflict", "repair", "tension", "disagreement", "de-escalation", "apology"],
+  transitions: ["transition", "acquisition", "new owner", "integration", "founder", "handover", "confidentiality", "day one", "change of ownership"],
 };
 
 // Extra topic aliases for balance exercises where the search term differs from the title.

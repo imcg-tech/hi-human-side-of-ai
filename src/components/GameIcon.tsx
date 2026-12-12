@@ -167,6 +167,25 @@ const MOTIFS: Record<string, ReactNode> = {
     <path d="M22.5 9c0-1.6 1-2.2 2.6-2.2" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
     <circle cx="25.8" cy="6.4" r="1.9" fill={CREAM} stroke={INK} strokeWidth="1.2" />
   </>),
+
+  // Transitions
+  dayone: (<>
+    <path d="M6 27.5V6.5L18 3v26L6 27.5Z" fill={INK} />
+    <circle cx="15" cy="16.5" r="1.5" fill={CREAM} />
+    <path d="M18 6.5h8v21h-8" fill="none" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+  </>),
+  quietperiod: (<>
+    <rect x="5" y="14" width="22" height="14" rx="3.5" fill={INK} />
+    <path d="M10 14V9.5a6 6 0 0 1 12 0V14" fill="none" stroke={INK} strokeWidth="2.8" />
+    <circle cx="16" cy="19.5" r="2.3" fill={CREAM} />
+    <path d="M16 21.6v3.2" stroke={CREAM} strokeWidth="2.2" strokeLinecap="round" />
+  </>),
+  founderchair: (<>
+    <rect x="9" y="3.5" width="14" height="13" rx="2.5" fill={INK} />
+    <path d="M12.5 8.5h7" stroke={CREAM} strokeWidth="2" strokeLinecap="round" />
+    <rect x="5.5" y="17.5" width="21" height="4.5" rx="2" fill={INK} />
+    <path d="M8.5 22v6.5M23.5 22v6.5" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
+  </>),
 };
 
 export default function GameIcon({ game, size = 28 }: { game: Game; size?: number }) {
