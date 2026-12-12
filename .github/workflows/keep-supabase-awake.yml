@@ -1,0 +1,34 @@
+# Keeps the Supabase project from auto-pausing.
+#
+# Supabase pauses free-tier projects after about a week without activity, and
+# while paused NOBODY can sign in to the app. This workflow makes one real API
+# call every few days, which counts as activity.
+#
+# The key below is the Supabase *publishable* key. It is public by design and
+# already shipped inside the app's JavaScript bundle, so it is not a secret.
+# The service_role key must NEVER appear here.
+
+name: Keep Supabase awake
+
+on:
+  schedule:
+    # Every 3 days at 07:00 UTC. GitHub may delay scheduled runs by a few
+    # minutes under load, which is irrelevant at this interval.
+    - cron: "0 7 */3 * *"
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase auth endpoint
+        run: |
+          URL="https://ygdqcjhsgqozsxbasgnn.supabase.co/auth/v1/settings"
+          KEY="sb_publishable_zD7pJNzC9SHxRhgAI8ZOxA_kaz9Xf6v"
+          CODE=$(curl -s -m 30 -o /dev/null -w '%{http_code}' -H "apikey: $KEY" "$URL")
+          echo "HTTP $CODE"
+          if [ "$CODE" != "200" ]; then
+            echo "::error::Supabase did not answer with 200 (got $CODE). The project may be paused or down."
+            exit 1
+          fi
+          echo "Supabase is awake."
