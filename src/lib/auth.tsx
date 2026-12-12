@@ -81,9 +81,12 @@ async function diagnoseNetwork(): Promise<string> {
   return "The connection just recovered. Please try again now.";
 }
 
-export const ALLOWED_EMAIL_DOMAIN = "fluidogroup.com";
-/** Individually invited guests outside the company domain (exact addresses). */
-export const ALLOWED_GUEST_EMAILS = ["tcross@banyansoftware.com", "julian.l.oppelt@gmail.com", "isabel.gordalla@hotmail.de", "kgreve@banyansoftware.com"];
+/** Sign-in is limited to this company domain. First line of defense only
+ *  (nicer errors); the authoritative check is the BEFORE INSERT trigger on
+ *  auth.users, see supabase/migrations/006_banyan_domain.sql. */
+export const ALLOWED_EMAIL_DOMAIN = "banyansoftware.com";
+/** Individually invited people outside the company domain (exact addresses). */
+export const ALLOWED_GUEST_EMAILS = ["isabel.gordalla@hotmail.de", "julian.l.oppelt@gmail.com"];
 export const isAllowedWorkEmail = (email: string) => {
   const e = email.trim().toLowerCase();
   return e.endsWith("@" + ALLOWED_EMAIL_DOMAIN) || ALLOWED_GUEST_EMAILS.includes(e);
