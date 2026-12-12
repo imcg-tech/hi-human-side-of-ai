@@ -26,8 +26,8 @@ export const MOCK_MEMBERS: MemberProfile[] = [
   { id: "lena", name: "Lena Brandt", initials: "LB", role: "Design Lead", primary: "S", secondary: "C", percent: { D: 25, I: 45, S: 78, C: 55 }, country: "DE", consentShared: true },
   { id: "theo", name: "Theo Voss", initials: "TV", role: "Engineering", primary: "D", secondary: "I", percent: { D: 80, I: 55, S: 25, C: 40 }, country: "US", consentShared: true },
   { id: "mara", name: "Mara Iqbal", initials: "MI", role: "Product", primary: "I", secondary: "S", percent: { D: 45, I: 82, S: 58, C: 35 }, country: "SE", consentShared: true },
-  { id: "cem", name: "Cem Kraus", initials: "CK", role: "Data", primary: "C", secondary: "S", percent: { D: 30, I: 35, S: 55, C: 80 }, country: "JP", consentShared: true },
-  { id: "ada", name: "Ada Roth", initials: "AR", role: "Marketing", primary: "I", secondary: "D", percent: { D: 55, I: 78, S: 40, C: 35 }, country: "BR", consentShared: true },
+  { id: "cem", name: "Cem Kraus", initials: "CK", role: "Data", primary: "C", secondary: "S", percent: { D: 30, I: 35, S: 55, C: 80 }, country: "CA", consentShared: true },
+  { id: "ada", name: "Ada Roth", initials: "AR", role: "Marketing", primary: "I", secondary: "D", percent: { D: 55, I: 78, S: 40, C: 35 }, country: "AU", consentShared: true },
   { id: "jon", name: "Jon Peix", initials: "JP", role: "Sales", primary: "D", secondary: "C", percent: { D: 82, I: 48, S: 30, C: 55 }, country: "GB", consentShared: true },
 ];
 

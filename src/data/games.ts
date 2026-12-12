@@ -52,7 +52,7 @@ export const GAMES: Record<string, Game> = {
         text: "When someone shares a struggle, the first thing they're asking for is rarely a solution, it's the feeling of not being alone with it. Advice that comes too early says, between the lines: stop feeling, start executing. Mirror the feeling in one sentence first, then ask whether they want ideas at all. Half the time, being heard IS the solution.",
         steal: "That sounds frustrating. Do you want ideas, or do you mainly need to vent for a minute?",
       } },
-      { speaker: { name: "Kenji", flag: "🇯🇵" }, msg: "I didn't say anything in the meeting, even though I had a different opinion.", options: [
+      { speaker: { name: "Noah", flag: "🇨🇦" }, msg: "I didn't say anything in the meeting, even though I had a different opinion.", options: [
         { t: "Why didn't you say something?!", ok: false, fb: "“Why” questions sound like an accusation and trigger justification." },
         { t: "So you had a different view but held it back. What stopped you?", ok: true, fb: "Perfect: paraphrase + open question. That invites, instead of judging." },
         { t: "Next time just say something.", ok: false, fb: "Well-meant, but it skips over the real concern." },
@@ -61,7 +61,7 @@ export const GAMES: Record<string, Game> = {
         text: "“Why didn't you…?” sounds like a cross-examination, and people answer it with a defense, not the truth. Two small tools change everything: paraphrase what you heard (“so you saw it differently but held back”), which proves you listened and slows down your judgment, and ask a “what” question instead of a “why” question. “What stopped you?” opens a story. “Why didn't you?” opens a trial.",
         steal: "So you saw it differently but held back. What would have made it easier to speak up?",
       } },
-      { speaker: { name: "Luca", flag: "🇮🇹" }, msg: "Since moving to home office, I somehow feel cut off from the team.", options: [
+      { speaker: { name: "Maya", flag: "🇦🇺" }, msg: "Since moving to home office, I somehow feel cut off from the team.", options: [
         { t: "Same here! For me it's actually like…", ok: false, fb: "You redirect to yourself, that takes the person's space away." },
         { t: "That's just remote, you have to push through it.", ok: false, fb: "Brushing it off signals: your feeling doesn't count." },
         { t: "Cut off, that sounds lonely. What would help you feel more connected again?", ok: true, fb: "Yes! Name the feeling + ask about the need. That's how real closeness happens." },
@@ -150,41 +150,50 @@ export const GAMES: Record<string, Game> = {
   },
   culture: {
     key: "culture", category: "communication", emoji: "🌍", title: "Culture Code", skill: "Intercultural communication",
-    intro: "Across many nationalities, many “conflicts” are really different cultural norms. Decode the scenarios and choose the reaction that reads the situation correctly in cultural terms: understand tendencies instead of taking them personally.",
+    intro: "Across our offices, many “conflicts” are really different cultural norms. Decode the scenes, all set between the places we actually work, and choose the reaction that reads the situation correctly instead of taking it personally.",
     closing: "Golden rule: behavior is often culturally shaped, not personally meant. Make expectations explicit and ask (“How is that usually done where you're from?”), instead of judging from your own norm.",
     howItWorks: ["Read a cross-cultural scene", "Choose the culturally-aware reaction", "Decode the norm behind the behavior"],
-    concepts: ["The Culture Map", "Direct vs. indirect", "Task vs. relationship trust"],
-    estMinutes: 5,
+    concepts: ["The Culture Map", "Direct vs. indirect", "Consensus vs. top-down", "Task vs. relationship trust"],
+    estMinutes: 6,
     metaTags: ["Private & solo"],
     rounds: [
-      { speaker: { name: "Kenji", flag: "🇯🇵" }, dim: "Giving criticism: direct ↔ indirect", msg: "On the call you give direct criticism: “That doesn't work like this.” Kenji goes very quiet and barely says anything afterwards.", options: [
-        { t: "I check in: “Am I reading this right, is something about my feedback not sitting well? How would you put it?”", ok: true, fb: "Read correctly: in indirect cultures, very direct criticism quickly feels hurtful. Checking in opens things up again." },
-        { t: "His silence means agreement, I'll just carry on.", ok: false, fb: "A fallacy. Silence can be irritation or saving face, not agreement." },
-        { t: "He's probably offended, typically sensitive.", ok: false, fb: "That takes it personally and judges. It's a difference in feedback norms, not a character flaw." },
+      { speaker: { name: "Oliver", flag: "🇬🇧" }, dim: "Giving criticism: direct ↔ indirect", msg: "You send your plan to London. Oliver replies: “Interesting approach. I just wonder whether the timeline might be slightly ambitious. But you know the details better than I do.” You read it as a green light.", options: [
+        { t: "I take it at face value and go ahead, he said it's interesting.", ok: false, fb: "Classic misread. In British understatement, “slightly ambitious” plus a compliment often means: this will not work." },
+        { t: "I ask him to be concrete: “Would you say the timeline doesn't hold? I'd rather hear it plainly.”", ok: true, fb: "Exactly: you invite the plain version instead of decoding. That saves weeks of wrong assumptions." },
+        { t: "I think: why doesn't he just say it, that's passive-aggressive.", ok: false, fb: "That's judging from your own norm. Softening is politeness in his dialect, not evasion." },
       ], learn: {
-        title: "Criticism has a dialect",
-        text: "Cultures differ hugely in how criticism is packaged: some say “this is wrong” and mean it kindly, others wrap it in three softeners and expect you to hear the message anyway. Neither is more honest, they're different dialects. Two rules travel well: never assume silence means agreement, and never deliver sharp criticism in front of the group when you're unsure of the norm. When a reaction surprises you, check in privately instead of diagnosing character.",
-        steal: "Am I reading this right, did something about my feedback not sit well? How would you have put it?",
+        title: "Criticism has a dialect, and British is the trickiest",
+        text: "Some cultures say “this is wrong” and mean it kindly; others wrap the same message in three softeners and expect you to hear it anyway. British understatement is the most famous trap for Dutch, German and US colleagues: “I wonder whether…” often means no, and “with the greatest respect” rarely signals respect. Neither style is more honest. The reliable move is to ask for the plain version, and to say which version you yourself speak.",
+        steal: "I'd rather hear it plainly than politely. Would you say this doesn't hold?",
       } },
-      { speaker: { name: "Luca", flag: "🇮🇹" }, dim: "Time & planning: linear ↔ flexible", msg: "The meeting starts at 5:00pm. Luca joins at 5:08, completely relaxed, but for you that's too late.", options: [
+      { speaker: { name: "Sanne", flag: "🇳🇱" }, dim: "Giving criticism: the other extreme", msg: "In the review, Sanne from Amsterdam says in front of everyone: “No, that part is simply wrong, we can't ship that.” You feel attacked.", options: [
+        { t: "I fire back, that tone is unacceptable.", ok: false, fb: "Escalates something that was never meant as an attack. In Dutch directness this is normal, even respectful." },
+        { t: "I say nothing and pull back from the project.", ok: false, fb: "Understandable, but you withdraw over a style difference, and she won't even notice why." },
+        { t: "I take the content, not the tone: “Good, tell me which part exactly, then we'll fix it.”", ok: true, fb: "Right: separate the message from its packaging. Directness here is a sign she takes your work seriously." },
+      ], learn: {
+        title: "Blunt is not rude",
+        text: "In the Netherlands and the Nordics, saying plainly that something is wrong is a form of respect: it assumes you are robust and that the work matters more than the wrapping. Dressing criticism up would feel evasive, even dishonest. The same sentence in London or Toronto would land as an attack, which is why mixed teams need the rule out loud: we aim at the work, never at the person, and nobody has to decode anything.",
+        steal: "Tell me which part exactly. I'd rather have it blunt than wrapped.",
+      } },
+      { speaker: { name: "Mateo", flag: "🇪🇸" }, dim: "Time & planning: linear ↔ flexible", msg: "The call starts at 5:00pm. Mateo in Madrid joins at 5:08, completely relaxed, and for you that's late.", options: [
         { t: "I raise it with the team: “Let's agree together on what ‘on time' means for us.”", ok: true, fb: "Strong: instead of judging, you make the expectation explicit. That resolves time conflicts for good." },
-        { t: "I make a pointed remark about his lateness.", ok: false, fb: "Shaming worsens the relationship. Flexible time cultures often don't see 5:08 as “late”." },
-        { t: "I make a mental note: Luca is unreliable.", ok: false, fb: "A snap judgment. It's a different sense of time, not a lack of reliability." },
+        { t: "I make a pointed remark about his lateness.", ok: false, fb: "Shaming worsens the relationship. In more flexible time cultures, 5:08 often doesn't register as “late”." },
+        { t: "I make a mental note: Mateo is unreliable.", ok: false, fb: "A snap judgment. It's a different sense of time, not a lack of reliability." },
       ], learn: {
         title: "“On time” is a team setting, not a universal truth",
-        text: "Some cultures treat a start time as a precise commitment, others as a friendly approximation, and both sides think they're being normal. The mistake isn't 5:08, it's that the team never defined what “on time” means. Norms that stay implicit get enforced through resentment; norms made explicit get followed. One five-minute team agreement beats months of quiet judging.",
+        text: "Some cultures treat a start time as a precise commitment, others as a friendly approximation, and both sides think they're being normal. Across a company with Munich, Madrid and Melbourne on the same call, this is the single most common silent irritation. The mistake isn't 5:08, it's that the team never defined what “on time” means. Norms that stay implicit get enforced through resentment; norms made explicit get followed.",
         steal: "Let's agree what “on time” means for this team, so nobody has to guess or judge.",
       } },
-      { speaker: { name: "Amara", flag: "🇳🇬" }, dim: "Deciding: top-down ↔ consensus", msg: "You expect the team to decide for itself. Amara, however, visibly waits for a clear call from the team lead.", options: [
-        { t: "I clarify openly: “Do we want to decide this together, or would you prefer a clear directive?”", ok: true, fb: "Exactly: expectations of “leadership” vary a lot by culture. Making it explicit creates clarity for everyone." },
-        { t: "I think: she's just not self-reliant.", ok: false, fb: "A misreading. In more hierarchical cultures, waiting for a directive is respectful, not passive." },
-        { t: "I ignore it and just decide alone.", ok: false, fb: "Wastes the chance to agree on a shared approach, the uncertainty stays." },
+      { speaker: { name: "Elin", flag: "🇸🇪" }, dim: "Deciding: top-down ↔ consensus", msg: "You want to settle the direction in today's call. Elin in Stockholm asks to loop in two more people first and come back next week. For you that feels slow.", options: [
+        { t: "I decide now, we can inform the others afterwards.", ok: false, fb: "Fast on paper. In a consensus culture, a decision made over people's heads gets quietly re-opened later." },
+        { t: "I make the trade-off explicit: “Is this a decision we need everyone behind, or one I should just call?”", ok: true, fb: "Exactly: you name the process instead of fighting about the pace. Then the speed question becomes a shared choice." },
+        { t: "I think: Swedes just can't decide anything.", ok: false, fb: "A stereotype that misses the logic. Broad buy-in up front usually means faster, smoother execution afterwards." },
       ], learn: {
-        title: "Waiting can be respect, not passivity",
-        text: "In egalitarian cultures, jumping in with your opinion signals engagement. In more hierarchical ones, waiting for the senior person's call signals respect, and speaking over it would be rude. Neither person is doing it wrong, they're following different scripts. When you notice hesitation, don't diagnose confidence, clarify the process: who decides this, and how? Saying the invisible rule out loud is the whole fix.",
-        steal: "Do we want to decide this together, or would a clear call from one person help more here?",
+        title: "Consensus is slow at the start and fast at the end",
+        text: "Sweden and the Netherlands sit at the consensus end: many people are consulted, the decision takes longer, and once made it rarely gets reopened. The US and UK tend to decide faster and then spend the saved time re-litigating and chasing buy-in. Neither is better, but mixing them without naming it produces the classic frustration: one side feels steamrolled, the other feels blocked. Say up front which kind of decision this is.",
+        steal: "Is this one we need everyone behind, or one I should simply call? Let's agree before we start.",
       } },
-      { speaker: { name: "Priya", flag: "🇮🇳" }, dim: "Trust: task-based ↔ relationship-based", msg: "Before the actual topic, Priya first wants to chat and connect personally. For you that's too much lead-up.", options: [
+      { speaker: { name: "Rafa", flag: "🇧🇷" }, dim: "Trust: task-based ↔ relationship-based", msg: "Before the actual topic, Rafa first wants to chat and connect personally. For you that's too much lead-up.", options: [
         { t: "I take the few minutes, relationship is the basis for the work here.", ok: true, fb: "Right: in relationship-based cultures, trust grows through the person. That's not lost time, it's the foundation." },
         { t: "I interrupt and get straight to the point.", ok: false, fb: "Can come across as cold and rude and cost trust, especially when trust is built through relationship." },
         { t: "Small talk is a waste of time, I think.", ok: false, fb: "That's your norm. For others, that's exactly the trust-building that makes good collaboration possible." },
